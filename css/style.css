@@ -1,0 +1,852 @@
+/* ========== ПОДКЛЮЧЕНИЕ ШРИФТОВ ========== */
+@font-face {
+    font-family: 'TT Norms Pro Bold';
+    src: url('https://fonts.cdnfonts.com/css/tt-norms-pro') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'TT Norms Pro Normal';
+    src: url('https://fonts.cdnfonts.com/css/tt-norms-pro') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* ========== ГЛОБАЛЬНЫЕ СТИЛИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #E5E5E5;
+    color: #232323;
+    padding: 20px;
+    min-height: 100vh;
+    font-family: 'TT Norms Pro Normal', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Все заголовки — жирный шрифт */
+h1, h2, h3, h4, h5, h6,
+.header h1,
+.cart-title span,
+.dish-title,
+.total-row span,
+.order-btn,
+.clear-cart,
+.modal-content h3,
+.cart-item-name,
+.qty-btn,
+.select-trigger,
+.select-option,
+.select-trigger-sticky,
+.select-option-sticky {
+    font-family: 'TT Norms Pro Bold', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+    font-weight: 700;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #E5E5E5;
+}
+
+/* ========== ЗАКРЕПЛЁННАЯ ПАНЕЛЬ (ТОЛЬКО ДЛЯ МОБИЛЬНЫХ) ========== */
+.sticky-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 0 0 24px 24px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sticky-logo {
+    flex-shrink: 0;
+}
+
+.sticky-logo-img {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sticky-city {
+    flex-grow: 1;
+}
+
+.city-selector-sticky {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 4px 12px 4px 8px;
+    border-radius: 40px;
+}
+
+.city-icon-sticky {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.custom-select-sticky {
+    position: relative;
+    min-width: 130px;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.select-trigger-sticky {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #232323;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+    gap: 6px;
+    background: white;
+    border-radius: 40px;
+}
+
+.select-trigger-sticky:hover {
+    color: #C44A3A;
+}
+
+.select-arrow-sticky {
+    transition: transform 0.2s;
+    width: 14px;
+    height: 14px;
+}
+
+.custom-select-sticky.open .select-arrow-sticky {
+    transform: rotate(180deg);
+}
+
+.select-dropdown-sticky {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    z-index: 1001;
+    display: none;
+    margin-top: 4px;
+}
+
+.custom-select-sticky.open .select-dropdown-sticky {
+    display: block;
+}
+
+.select-option-sticky {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: #232323;
+}
+
+.select-option-sticky:hover {
+    background: #C44A3A;
+    color: white;
+}
+
+.select-option-sticky.selected {
+    background: #F2D479;
+    color: #232323;
+}
+
+.sticky-cart {
+    flex-shrink: 0;
+}
+
+.cart-button-sticky {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-icon-sticky {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+.cart-badge-sticky {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #C44A3A;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* ========== ДЕСКТОПНАЯ НАВИГАЦИЯ ========== */
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 8px 20px;
+    border-radius: 60px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-col {
+    display: flex;
+    align-items: center;
+}
+
+.logo-col {
+    flex-shrink: 0;
+}
+
+.logo-col .site-logo {
+    height: 40px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+}
+
+.city-col {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.city-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 4px 16px 4px 12px;
+    border-radius: 40px;
+}
+
+.city-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* ========== КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК (ДЕСКТОП) ========== */
+.custom-select {
+    position: relative;
+    min-width: 160px;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #232323;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+    gap: 8px;
+    background: white;
+    border-radius: 40px;
+}
+
+.select-trigger:hover {
+    color: #C44A3A;
+}
+
+.select-arrow {
+    transition: transform 0.2s;
+    width: 16px;
+    height: 16px;
+}
+
+.custom-select.open .select-arrow {
+    transform: rotate(180deg);
+}
+
+.select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 100;
+    display: none;
+    margin-top: 8px;
+}
+
+.custom-select.open .select-dropdown {
+    display: block;
+}
+
+.select-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: #232323;
+}
+
+.select-option:hover {
+    background: #C44A3A;
+    color: white;
+}
+
+.select-option.selected {
+    background: #F2D479;
+    color: #232323;
+}
+
+/* ========== КНОПКА КОРЗИНЫ (ДЕСКТОП) ========== */
+.cart-col {
+    flex-shrink: 0;
+}
+
+.cart-button {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-icon {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #C44A3A;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+
+/* ========== ХЕДЕР ========== */
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: #C44A3A;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #5a5a5a;
+    margin-top: 8px;
+    font-weight: 500;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+/* ========== НАВИГАЦИЯ ПО КАТЕГОРИЯМ ========== */
+.category-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    background: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #232323;
+    cursor: pointer;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.category-btn.active {
+    background: #C44A3A;
+    color: white;
+}
+
+/* ========== ОСНОВНАЯ СЕТКА ========== */
+.order-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.menu-section {
+    flex: 2;
+    min-width: 260px;
+}
+
+.cart-section {
+    flex: 1.2;
+    min-width: 300px;
+    background: white;
+    border-radius: 32px;
+    padding: 24px 20px;
+    align-self: start;
+    position: sticky;
+    top: 20px;
+}
+
+/* ========== СЕТКА КАРТОЧЕК ========== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.dish-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.dish-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-color: #f7ede8;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dish-img .dish-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dish-img .category-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dish-img .category-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.dish-info {
+    padding: 20px 18px 18px;
+}
+
+.dish-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #232323;
+}
+
+.dish-desc {
+    font-size: 0.85rem;
+    color: #6b6b6b;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.dish-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dish-price {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #C44A3A;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.base-time {
+    font-size: 0.75rem;
+    background: #F2D47930;
+    padding: 4px 10px;
+    border-radius: 40px;
+    color: #b45f1b;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.time-icon-small {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+}
+
+/* ========== КНОПКА ДОБАВИТЬ ========== */
+.add-to-cart {
+    background: #D97A2B;
+    border: none;
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 60px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.add-icon {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+    vertical-align: middle;
+}
+
+.add-to-cart span {
+    display: inline-block;
+}
+
+/* ========== КОРЗИНА ========== */
+.cart-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #F2D479;
+}
+
+.order-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.cart-title span:first-of-type {
+    flex-grow: 1;
+}
+
+.cart-title span:last-child {
+    background: #C44A3A;
+    color: white;
+    font-size: 1rem;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+/* Счётчик с иконкой add */
+.cart-counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #C44A3A;
+    color: white;
+    font-size: 1rem;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.counter-icon {
+    width: 14px;
+    height: 14px;
+    filter: brightness(0) invert(1);
+}
+
+.cart-items {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding-right: 6px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #ececec;
+}
+
+.cart-item-info {
+    flex: 2;
+}
+
+.cart-item-name {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cart-item-meta {
+    font-size: 0.7rem;
+    color: #777;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-item-qty {
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.qty-btn {
+    background: #f2f2f2;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #232323;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.cart-item-price {
+    margin-left: 12px;
+    font-weight: 700;
+    min-width: 65px;
+    text-align: right;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+/* ========== ИТОГИ ========== */
+.cart-summary {
+    margin: 20px 0;
+    padding-top: 16px;
+    border-top: 2px dashed #D97A2B;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 12px 0;
+}
+
+.total-row span:first-child {
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.total-row span:last-child {
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+    color: #C44A3A;
+}
+
+.time-estimate {
+    background: #F2D47930;
+    border-radius: 24px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+    border-left: 5px solid #D97A2B;
+}
+
+.time-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.time-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.time-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #C44A3A;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.order-btn {
+    background: #D97A2B;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 60px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+}
+
+.clear-cart {
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 40px;
+    color: #888;
+    margin-top: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.85rem;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 20px;
+    color: #aaa;
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+}
+
+/* ========== МОДАЛЬНОЕ ОКНО ========== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    padding: 32px;
+    border-radius: 48px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-content h3 {
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+    color: #6FAF4F;
+}
+
+.modal-content p {
+    font-family: 'TT Norms Pro Normal', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.close-modal {
+    margin-top: 24px;
+    background: #232323;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: 'TT Norms Pro Bold', system-ui, sans-serif;
+    font-size: 1rem;
+}
+
+/* ========== АДАПТИВ ========== */
+@media (max-width: 800px) {
+    .cart-section {
+        position: static;
+    }
+
+    body {
+        padding: 12px;
+        padding-top: 70px;
+    }
+
+    /* Скрываем десктопную навигацию */
+    .desktop-nav {
+        display: none;
+    }
+
+    /* Показываем закреплённую панель */
+    .sticky-nav {
+        display: flex;
+    }
+
+    .category-btn {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 801px) {
+    .sticky-nav {
+        display: none !important;
+    }
+}

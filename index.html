@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Сладкий уголок - Заказ за столиком</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключение шрифтов TT Norms Pro -->
+    <link href="https://fonts.cdnfonts.com/css/tt-norms-pro" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+    <!-- ВЕРХНЯЯ ЗАКРЕПЛЁННАЯ ПАНЕЛЬ (ДЛЯ МОБИЛЬНЫХ) -->
+    <div class="sticky-nav" id="stickyNav">
+        <div class="sticky-logo">
+            <img src="images/icons/logo.svg" alt="Сладкий уголок" class="sticky-logo-img">
+        </div>
+        <div class="sticky-city">
+            <div class="city-selector-sticky">
+                <img src="images/icons/city.svg" alt="Город" class="city-icon-sticky">
+                <div class="custom-select-sticky" id="customSelectSticky">
+                    <div class="select-trigger-sticky" id="selectTriggerSticky">
+                        <span id="selectedCitySticky">Санкт-Петербург</span>
+                        <svg class="select-arrow-sticky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C44A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="select-dropdown-sticky" id="selectDropdownSticky">
+                        <div class="select-option-sticky" data-value="spb">Санкт-Петербург</div>
+                        <div class="select-option-sticky" data-value="msk">Москва</div>
+                        <div class="select-option-sticky" data-value="vn">Великий Новгород</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky-cart">
+            <button id="cartButtonSticky" class="cart-button-sticky">
+                <img src="images/icons/cart.svg" alt="Корзина" class="cart-icon-sticky">
+                <span class="cart-badge-sticky" id="cartBadgeSticky">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ НАВИГАЦИЯ (ДЛЯ ДЕСКТОПА) -->
+    <div class="top-nav desktop-nav">
+        <div class="nav-col logo-col">
+            <img src="images/icons/logo.svg" alt="Сладкий уголок" class="site-logo">
+        </div>
+        
+        <div class="nav-col city-col">
+            <div class="city-selector">
+                <img src="images/icons/city.svg" alt="Город" class="city-icon">
+                <div class="custom-select" id="customSelect">
+                    <div class="select-trigger" id="selectTrigger">
+                        <span id="selectedCity">Санкт-Петербург</span>
+                        <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C44A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="select-dropdown" id="selectDropdown">
+                        <div class="select-option" data-value="spb">Санкт-Петербург</div>
+                        <div class="select-option" data-value="msk">Москва</div>
+                        <div class="select-option" data-value="vn">Великий Новгород</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-col cart-col">
+            <button id="cartButton" class="cart-button">
+                <img src="images/icons/cart.svg" alt="Корзина" class="cart-icon">
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- НАВИГАЦИЯ ПО КАТЕГОРИЯМ -->
+    <div class="category-nav">
+        <button class="category-btn active" data-category="all">Все</button>
+        <button class="category-btn" data-category="dessert">Десерты</button>
+        <button class="category-btn" data-category="icecream">Мороженое</button>
+        <button class="category-btn" data-category="drink">Напитки</button>
+    </div>
+
+    <div class="order-layout">
+        <div class="menu-section">
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <div class="cart-section">
+            <div class="cart-title">
+                <img src="images/icons/order.svg" alt="Заказ" class="order-icon">
+                <span>Ваш заказ</span>
+                <span id="itemCount">0</span>
+            </div>
+            <div id="cartItemsContainer" class="cart-items">
+                <div class="empty-cart">Корзина пуста<br>Выберите блюда из меню</div>
+            </div>
+            <div id="cartSummary" style="display: none;">
+                <div class="cart-summary">
+                    <div class="total-row">
+                        <span>Итого</span>
+                        <span id="totalPrice">0 ₽</span>
+                    </div>
+                    <div class="time-estimate">
+                        <div class="time-header">
+                            <img src="images/icons/time.svg" alt="Время" class="time-icon">
+                            <span>Предварительное время приготовления</span>
+                        </div>
+                        <div class="time-value" id="prepareTime">0</div>
+                        <div>минут</div>
+                    </div>
+                </div>
+                <button class="order-btn" id="orderBtn">Оформить заказ</button>
+                <button class="clear-cart" id="clearCartBtn">Очистить корзину</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <h3>Заказ принят</h3>
+        <p id="modalMessage">Ваш заказ готовится. Приятного аппетита</p>
+        <button class="close-modal" id="closeModalBtn">Отлично</button>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
